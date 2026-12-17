@@ -167,6 +167,7 @@ def trial_generate_view(request):
                 request.session['guest_custom_interests'] = custom_words.strip()
 
             session.specialty = request.POST.get('specialty', '')
+            session.base_topic = request.POST.get('base_topic', '').strip()
             session.save()
             form.save_m2m()
 
@@ -439,6 +440,7 @@ class SessionCreateView(LoginRequiredMixin, CreateView):
         form.instance.student = self.request.user
         form.instance.status = 'running'
         form.instance.specialty = self.request.POST.get('specialty', '')
+        form.instance.base_topic = self.request.POST.get('base_topic', '').strip()
         custom_words = self.request.POST.get('custom_interests', '') or self.request.POST.get('keywords', '')
         if custom_words:
             form.instance.keywords = custom_words.strip()
@@ -751,3 +753,17 @@ def topic_audit_view(request):
         'audit_result': audit_result,
         'error_message': error_message,
     })
+
+
+@require_POST
+def set_theme_view(request):
+    theme = request.POST.get('theme', 'mono').strip()
+    if theme not in ['mono', 'dark']:
+        theme = 'mono'
+    request.session['theme'] = theme
+    if request.user.is_authenticated:
+        from .models import UserProfile
+        profile, _ = UserProfile.objects.get_or_create(user=request.user)
+        profile.theme = theme
+        profile.save(update_fields=['theme'])
+    return JsonResponse({'status': 'ok', 'theme': theme})

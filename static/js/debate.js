@@ -128,7 +128,7 @@
 
         const like = document.createElement('button');
         like.className = 'btn-brutal me-2';
-        like.textContent = t.is_liked ? '👍 ЛАЙКНУТО' : '👍 ЛАЙК';
+        like.textContent = t.is_liked ? '[ LIKED ]' : '[ LIKE ]';
         if (t.is_liked) {
             like.style.background = '#000';
             like.style.color = '#fff';
@@ -146,7 +146,7 @@
         const sel = document.createElement('button');
         sel.className = 'btn-brutal ms-2';
         sel.style.marginTop = '0.5rem';
-        sel.textContent = t.db_id === selectedTopicId ? '[✓ ОБРАНО]' : '[ ОБРАТИ ]';
+        sel.textContent = t.db_id === selectedTopicId ? '[ ОБРАНО ]' : '[ ОБРАТИ ]';
         if (t.db_id === selectedTopicId) {
             card.style.outline = '3px solid #000';
         }
@@ -157,7 +157,7 @@
                 if (parentCard) parentCard.style.outline = '';
             });
             selectedTopicId = t.db_id;
-            sel.textContent = '[✓ ОБРАНО]';
+            sel.textContent = '[ ОБРАНО ]';
             card.style.outline = '3px solid #000';
         });
         sel.classList.add('topic-sel-btn');
@@ -224,11 +224,11 @@
             })
             .then(function (data) {
                 if (data.liked) {
-                    button.textContent = '👍 ЛАЙКНУТО';
+                    button.textContent = '[ LIKED ]';
                     button.style.background = '#000';
                     button.style.color = '#fff';
                 } else {
-                    button.textContent = '👍 ЛАЙК';
+                    button.textContent = '[ LIKE ]';
                     button.style.background = '';
                     button.style.color = '';
                 }

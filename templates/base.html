@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="uk" {% if user.is_authenticated and user.profile.theme %}data-user-theme="{{ user.profile.theme }}"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,16 +11,23 @@
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <link rel="stylesheet" href="{% static 'css/brytal_style.css' %}">
 </head>
 <body class="d-flex flex-column min-vh-100">
+
+    <div id="crt-flash"></div>
+
+    <div id="crt-osd" class="crt-osd-toast">
+        <div style="font-size:0.6rem;opacity:0.7;letter-spacing:0.1em;">&gt; VIDEO_MODE:</div>
+        <div id="crt-osd-val" style="font-weight:700;font-size:0.8rem;">01 // MONO_LIGHT</div>
+        <div style="font-size:0.58rem;opacity:0.8;">[ 60Hz // SYNC: OK ]</div>
+    </div>
 
     <div id="progress-bar-wrap" style="position:fixed;top:0;left:0;width:100%;height:3px;z-index:10000;pointer-events:none;">
         <div id="progress-bar" style="height:3px;width:0%;background:#000;transition:width 0.3s ease;"></div>
     </div>
 
-    <nav class="navbar navbar-expand-lg border-bottom border-dark bg-white px-2 py-1 sticky-top">
+    <nav class="navbar navbar-expand-lg border-bottom px-2 py-1 sticky-top">
         <div class="container-fluid gap-2">
             <a class="brand-logo navbar-brand mb-0" href="{% url 'topics:home' %}" style="font-size:1rem;letter-spacing:0.04em;">THESIS_GEN *</a>
 
@@ -37,7 +44,7 @@
                         <a class="nav-link nav-compact dropdown-toggle text-nowrap" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             [ Інструменти ]
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end rounded-0 border-dark shadow-none font-monospace" style="font-size:0.75rem;min-width:180px;">
+                        <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow-none font-monospace" style="font-size:0.75rem;min-width:180px;">
                             <li><a class="dropdown-item py-1" href="{% url 'topics:quiz' %}">02 // Тест</a></li>
                             <li><a class="dropdown-item py-1" href="{% url 'topics:topic_audit' %}">03 // Аудит теми</a></li>
                             <li><a class="dropdown-item py-1" href="{% url 'topics:history' %}">04 // Історія</a></li>
@@ -53,12 +60,12 @@
                         {% if user.is_staff %}
                             <div class="nav-item dropdown">
                                 <a class="nav-link nav-compact dropdown-toggle text-nowrap text-danger" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    [ ⚙ Адмін ]
+                                    [ ADMIN ]
                                 </a>
-                                <ul class="dropdown-menu dropdown-menu-end rounded-0 border-dark shadow-none font-monospace" style="font-size:0.75rem;min-width:200px;">
+                                <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow-none font-monospace" style="font-size:0.75rem;min-width:200px;">
                                     <li><a class="dropdown-item py-1" href="{% url 'topics:admin_activity' %}">Активність користувачів</a></li>
                                     <li><a class="dropdown-item py-1" href="{% url 'topics:sandbox' %}">Пісочниця промптів</a></li>
-                                    <li><hr class="dropdown-divider border-dark my-1"></li>
+                                    <li><hr class="dropdown-divider my-1"></li>
                                     <li><a class="dropdown-item py-1 text-danger" href="/admin/" target="_blank">Django Адмінка ↗</a></li>
                                 </ul>
                             </div>
@@ -66,12 +73,18 @@
 
                         <div class="nav-item dropdown">
                             <a class="nav-link nav-compact dropdown-toggle text-nowrap" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                [ 👤 {{ user.username }} ]
+                                [ USER: {{ user.username }} ]
                             </a>
-                            <ul class="dropdown-menu dropdown-menu-end rounded-0 border-dark shadow-none font-monospace" style="font-size:0.75rem;min-width:180px;">
+                            <ul class="dropdown-menu dropdown-menu-end rounded-0 shadow-none font-monospace" style="font-size:0.75rem;min-width:190px;">
+                                <li>
+                                    <a class="dropdown-item py-1 d-flex justify-content-between align-items-center" href="#" onclick="cycleTheme(); return false;">
+                                        <span>ТЕМА:</span>
+                                        <span id="user-menu-theme-val" class="badge-brutal py-0 px-1 font-monospace" style="font-size:0.65rem;">СВІТЛА</span>
+                                    </a>
+                                </li>
                                 <li><a class="dropdown-item py-1" href="{% url 'topics:api_keys' %}">Власні API-ключі</a></li>
                                 <li><a class="dropdown-item py-1" href="{% url 'topics:history' %}">Мої сесії</a></li>
-                                <li><hr class="dropdown-divider border-dark my-1"></li>
+                                <li><hr class="dropdown-divider my-1"></li>
                                 <li>
                                     <form action="{% url 'accounts:logout' %}" method="post" class="m-0 p-0">
                                         {% csrf_token %}
@@ -84,7 +97,10 @@
                         <a class="nav-link nav-compact text-nowrap" href="{% url 'accounts:login' %}">[ Увійти ]</a>
                     {% endif %}
 
-                    <button id="theme-toggle" class="btn btn-link nav-link nav-compact p-0 text-nowrap ms-1" title="Змінити тему">[ ◎ ]</button>
+                    <button id="theme-toggle" class="crt-switch-btn nav-compact ms-1" type="button" title="Перемкнути тему: Світла / Темна [T]">
+                        <span class="crt-led-dot"></span>
+                        <span id="crt-mode-label">LIGHT</span>
+                    </button>
                 </div>
             </div>
         </div>
@@ -105,13 +121,13 @@
         {% block content %} {% endblock %}
     </main>
 
-    <footer class="border-top border-dark py-4 mt-auto">
+    <footer class="border-top py-4 mt-auto">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3">
             <div class="small font-monospace text-uppercase text-center text-md-start">
                 &copy; 2026 THESIS_GEN. ПРАКТИЧНА РОБОТА. ГЕНЕРАТОР ТЕМ КВАЛІФІКАЦІЙНИХ РОБІТ.
             </div>
             <div class="small font-monospace text-uppercase text-center text-md-end">
-                АВТОР: <a href="https://github.com/dykyiyurii1-eng" target="_blank" class="text-dark border-bottom border-dark pb-1 text-decoration-none">GITHUB</a>
+                АВТОР: <a href="https://github.com/dykyiyurii1-eng" target="_blank" class="border-bottom pb-1 text-decoration-none">GITHUB</a>
             </div>
         </div>
     </footer>
@@ -147,6 +163,105 @@
             }, 400);
         };
 
+        var THEMES = [
+            { id: 'mono', label: 'LIGHT', nameUa: 'СВІТЛА', desc: '01 // MONO_LIGHT', led: '#000000', className: '' },
+            { id: 'dark', label: 'DARK', nameUa: 'ТЕМНА', desc: '02 // CRT_DARK', led: '#ffffff', className: 'theme-dark' }
+        ];
+
+        function playRelaySound() {
+            try {
+                var AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                var ctx = new AudioContext();
+                var osc = ctx.createOscillator();
+                var gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(140, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(30, ctx.currentTime + 0.035);
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.035);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.04);
+            } catch (e) {}
+        }
+
+        function triggerCrtZap() {
+            var flash = document.getElementById('crt-flash');
+            if (flash) {
+                flash.classList.remove('glitch');
+                void flash.offsetWidth;
+                flash.classList.add('glitch');
+                setTimeout(function() {
+                    flash.classList.remove('glitch');
+                }, 220);
+            }
+        }
+
+        var osdTimer = null;
+        function showOsd(text) {
+            var osd = document.getElementById('crt-osd');
+            var val = document.getElementById('crt-osd-val');
+            if (!osd || !val) return;
+            val.textContent = text;
+            osd.classList.add('show');
+            clearTimeout(osdTimer);
+            osdTimer = setTimeout(function() {
+                osd.classList.remove('show');
+            }, 1300);
+        }
+
+        function saveThemeToServer(themeId) {
+            var csrfInput = document.querySelector('input[name="csrfmiddlewaretoken"]');
+            var csrf = csrfInput ? csrfInput.value : '';
+            if (!csrf) {
+                var match = document.cookie.match(/csrftoken=([^;]+)/);
+                if (match) csrf = match[1];
+            }
+            if (csrf) {
+                var data = new FormData();
+                data.append('theme', themeId);
+                data.append('csrfmiddlewaretoken', csrf);
+                fetch("{% url 'topics:set_theme' %}", {
+                    method: 'POST',
+                    body: data
+                }).catch(function() {});
+            }
+        }
+
+        function applyTheme(themeId, animated) {
+            var html = document.documentElement;
+            var targetTheme = (themeId === 'dark') ? THEMES[1] : THEMES[0];
+
+            html.classList.remove('theme-dark', 'invert', 'theme-amber', 'theme-matrix');
+
+            if (targetTheme.className) {
+                html.classList.add(targetTheme.className);
+            }
+
+            var labelEl = document.getElementById('crt-mode-label');
+            if (labelEl) labelEl.textContent = targetTheme.label;
+
+            var userMenuVal = document.getElementById('user-menu-theme-val');
+            if (userMenuVal) userMenuVal.textContent = targetTheme.nameUa;
+
+            localStorage.setItem('thesis_theme', targetTheme.id);
+
+            if (animated) {
+                playRelaySound();
+                triggerCrtZap();
+                showOsd(targetTheme.desc);
+                saveThemeToServer(targetTheme.id);
+            }
+        }
+
+        window.cycleTheme = function() {
+            var currentId = localStorage.getItem('thesis_theme') || 'mono';
+            var nextId = (currentId === 'dark') ? 'mono' : 'dark';
+            applyTheme(nextId, true);
+        };
+
         document.addEventListener('DOMContentLoaded', function() {
             document.querySelectorAll('form').forEach(function(form) {
                 form.addEventListener('submit', function() {
@@ -154,19 +269,27 @@
                 });
             });
 
+            var userSavedTheme = document.documentElement.getAttribute('data-user-theme');
+            var initial = userSavedTheme || localStorage.getItem('thesis_theme') || 'mono';
+            if (initial !== 'dark' && initial !== 'mono') initial = 'mono';
+            applyTheme(initial, false);
+
             var toggle = document.querySelector('#theme-toggle');
-            var html = document.documentElement;
-
-            if (localStorage.getItem('theme') === 'dark') {
-                html.classList.add('invert');
-            }
-
             if (toggle) {
-                toggle.addEventListener('click', function() {
-                    html.classList.toggle('invert');
-                    localStorage.setItem('theme', html.classList.contains('invert') ? 'dark' : 'light');
+                toggle.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    window.cycleTheme();
                 });
             }
+
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 't' || e.key === 'T') {
+                    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+                    if (tag !== 'input' && tag !== 'textarea' && !e.target.isContentEditable) {
+                        window.cycleTheme();
+                    }
+                }
+            });
         });
     })();
     </script>

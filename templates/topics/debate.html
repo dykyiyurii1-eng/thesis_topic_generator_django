@@ -32,6 +32,9 @@
             <span class="badge-brutal badge-brutal-black">СПЕЦІАЛЬНІСТЬ</span> <span class="fw-bold">{{ session.specialty }}</span>
             <span class="badge-brutal badge-brutal-white ms-2">РІВЕНЬ</span> <span>{{ session.get_level_display|default:session.get_institution_type_display }}</span>
             <span class="badge-brutal badge-brutal-white ms-2">ТИП РОБОТИ</span> <span>{{ session.get_work_type_display }}</span>
+            {% if session.base_topic %}
+                <span class="badge-brutal badge-brutal-black ms-2">БАЗОВА ТЕМА</span> <span class="fw-bold">{{ session.base_topic }}</span>
+            {% endif %}
             {% if session.keywords %}
                 <span class="badge-brutal badge-brutal-white ms-2">КЛЮЧОВІ СЛОВА</span> <span>{{ session.keywords }}</span>
             {% endif %}

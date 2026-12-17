@@ -7,9 +7,10 @@ from .key_validation import validate_provider_key
 class GenerationSessionForm(forms.ModelForm):
     class Meta:
         model = GenerationSession
-        fields = ['specialty', 'industry', 'institution_type', 'level', 'work_type', 'rounds', 'has_real_object', 'methods', 'complexity', 'goal', 'keywords', 'interests']
+        fields = ['specialty', 'base_topic', 'industry', 'institution_type', 'level', 'work_type', 'rounds', 'has_real_object', 'methods', 'complexity', 'goal', 'keywords', 'interests']
         widgets = {
             'specialty': forms.TextInput(attrs={'class': 'form-control rounded-0 border-dark font-monospace'}),
+            'base_topic': forms.TextInput(attrs={'class': 'form-control rounded-0 border-dark font-monospace', 'placeholder': 'Введіть вашу наявну тему або чернетку...'}),
             'industry': forms.TextInput(attrs={'class': 'form-control rounded-0 border-dark font-monospace'}),
             'institution_type': forms.Select(attrs={'class': 'form-select rounded-0 border-dark font-monospace'}),
             'level': forms.Select(attrs={'class': 'form-select rounded-0 border-dark font-monospace'}),

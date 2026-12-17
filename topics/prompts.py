@@ -1,4 +1,4 @@
-TOPICS_COUNT = 5
+﻿TOPICS_COUNT = 5
 
 GENERATOR_SYSTEM = """Ти — досвідчений науковий керівник.
 Твоє завдання — згенерувати рівно 5 тем для кваліфікаційних робіт.
@@ -92,6 +92,11 @@ def build_generator_input(ctx):
 "{user_feedback}".
 Обов'язково скоригуй теми відповідно до цих побажань!""" if user_feedback else ""
 
+    base_topic = ctx.get('base_topic', '')
+    base_topic_line = f"""
+НАЯВНА/БАЗОВА ТЕМА КОРИСТУВАЧА: "{base_topic}".
+ОБОВ'ЯЗКОВО візьми цю тему за основу! Згенеруй подібні, вдосконалені, звужені або альтернативні варіації на її базі, враховуючи спеціальність та рівень освіти.""" if base_topic else ""
+
     liked_topics = ctx.get('liked_topics', [])
     liked_line = f"""
 Теми, які найбільше сподобалися студенту в попередніх колах:
@@ -107,7 +112,7 @@ def build_generator_input(ctx):
 Складність: {complexity}. 
 Мета: {goal}. 
 Ключові слова: {keywords}. 
-Інтереси: {interests}.{pinned_line}{feedback_line}{liked_line}
+Інтереси: {interests}.{base_topic_line}{pinned_line}{feedback_line}{liked_line}
 Згенеруй {TOPICS_COUNT} тем."""
 
 

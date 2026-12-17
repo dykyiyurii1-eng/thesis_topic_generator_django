@@ -99,6 +99,7 @@ def run_debate_pipeline(session, round_no, selected_topic_id=None, user_feedback
 
     ctx = {
         'specialty': session.specialty,
+        'base_topic': getattr(session, 'base_topic', ''),
         'industry': session.industry,
         'education': session.level or session.institution_type,
         'interests': [(i.name, 'high') for i in session.interests.all()],

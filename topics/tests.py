@@ -147,3 +147,27 @@ class TopicLikeAndInterventionTest(TestCase):
         self.assertFalse(resp2.json().get('liked'))
         self.topic.refresh_from_db()
         self.assertFalse(self.topic.is_liked)
+
+
+class UserProfileThemeAndBaseTopicTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user('theme_tester', password='pass1234!')
+
+    def test_set_theme_for_authenticated_user(self):
+        self.client.force_login(self.user)
+        resp = self.client.post(reverse('topics:set_theme'), {'theme': 'dark'})
+        self.assertEqual(resp.status_code, 200)
+        self.assertEqual(resp.json().get('theme'), 'dark')
+        self.assertEqual(self.user.profile.theme, 'dark')
+
+    def test_session_creation_with_base_topic(self):
+        from topics.models import GenerationSession
+        session = GenerationSession.objects.create(
+            student=self.user,
+            specialty='Інженерія ПЗ',
+            institution_type='university',
+            work_type='practical',
+            base_topic='Система безпеки IoT',
+            rounds=1
+        )
+        self.assertEqual(session.base_topic, 'Система безпеки IoT')

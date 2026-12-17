@@ -92,6 +92,7 @@ class GenerationSession(models.Model):
     complexity = models.CharField(max_length=20, blank=True, verbose_name="Складність")
     goal = models.CharField(max_length=20, blank=True, verbose_name="Мета")
     keywords = models.CharField(max_length=200, blank=True, verbose_name="Ключові слова")
+    base_topic = models.CharField(max_length=300, blank=True, default='', verbose_name="Своя наявна тема")
     rounds = models.PositiveIntegerField(
         validators=[MinValueValidator(1), MaxValueValidator(3)], 
         default=1,
@@ -208,3 +209,16 @@ class UserApiKey(models.Model):
     @property
     def masked_key(self):
         return f"•••• •••• •••• {self.last4}"
+
+
+class UserProfile(models.Model):
+    THEME_CHOICES = (('mono', 'Світла'), ('dark', 'Темна'))
+    user = models.OneToOneField(User, on_delete=models.CASCADE, related_name='profile', verbose_name="Користувач")
+    theme = models.CharField(max_length=20, choices=THEME_CHOICES, default='mono', verbose_name="Тема інтерфейсу")
+
+    class Meta:
+        verbose_name = "Профіль користувача"
+        verbose_name_plural = "Профілі користувачів"
+
+    def __str__(self):
+        return f"{self.user.username} ({self.theme})"

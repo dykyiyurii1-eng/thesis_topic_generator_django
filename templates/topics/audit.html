@@ -100,7 +100,7 @@
                 <div class="row g-4 mb-4">
                     <div class="col-md-6">
                         <div class="card-brutal p-3 h-100 bg-white">
-                            <h5 class="fw-bold font-monospace mb-3">[ ✓ ] СИЛЬНІ СТОРОНИ</h5>
+                            <h5 class="fw-bold font-monospace mb-3">[ + ] СИЛЬНІ СТОРОНИ</h5>
                             <ul class="list-unstyled mb-0 font-monospace small">
                                 {% for s in audit_result.strengths %}
                                     <li class="mb-2 pb-2 border-bottom border-dark">→ {{ s }}</li>
@@ -112,7 +112,7 @@
                     </div>
                     <div class="col-md-6">
                         <div class="card-brutal p-3 h-100 bg-white">
-                            <h5 class="fw-bold font-monospace mb-3 text-danger">[ ⚠ ] РИЗИКИ ТА ЗАУВАЖЕННЯ</h5>
+                            <h5 class="fw-bold font-monospace mb-3 text-danger">[ ! ] РИЗИКИ ТА ЗАУВАЖЕННЯ</h5>
                             <ul class="list-unstyled mb-0 font-monospace small">
                                 {% for r in audit_result.risks %}
                                     <li class="mb-2 pb-2 border-bottom border-dark text-danger">! {{ r }}</li>
@@ -126,7 +126,7 @@
 
                 {% if audit_result.recommendations %}
                     <div class="card-brutal p-3 mb-4 bg-white">
-                        <h5 class="fw-bold font-monospace mb-3">[ ⚑ ] МЕТОДОЛОГІЧНИЙ ПАСПОРТ РОБОТИ</h5>
+                        <h5 class="fw-bold font-monospace mb-3">[ PASSPORT ] МЕТОДОЛОГІЧНИЙ ПАСПОРТ РОБОТИ</h5>
                         <div class="row g-3 font-monospace small">
                             <div class="col-md-4">
                                 <span class="badge-brutal badge-brutal-black mb-1">ОБ'ЄКТ</span>
@@ -146,7 +146,7 @@
 
                 {% if audit_result.improved_titles %}
                     <div class="card-brutal p-3 bg-white">
-                        <h5 class="fw-bold font-monospace mb-3">[ 💡 ] ПОКРАЩЕНІ ВАРІАНТИ ФОРМУЛЮВАННЯ</h5>
+                        <h5 class="fw-bold font-monospace mb-3">[ 01-03 ] ПОКРАЩЕНІ ВАРІАНТИ ФОРМУЛЮВАННЯ</h5>
                         <div class="d-flex flex-column gap-3">
                             {% for imp in audit_result.improved_titles %}
                                 <div class="p-3 border border-dark d-flex justify-content-between align-items-center flex-wrap gap-2">

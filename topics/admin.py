@@ -70,3 +70,12 @@ class UserApiKeyAdmin(admin.ModelAdmin):
     def masked_key_display(self, obj):
         return obj.masked_key
     masked_key_display.short_description = 'API-ключ'
+
+
+from .models import UserProfile
+
+@admin.register(UserProfile)
+class UserProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'theme')
+    list_filter = ('theme',)
+    search_fields = ('user__username',)

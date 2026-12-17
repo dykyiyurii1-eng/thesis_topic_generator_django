@@ -20,56 +20,77 @@
     </div>
 </div>
 
-<div style="overflow:hidden;background:#000;color:#fff;padding:6px 0;border-bottom:2px solid #000;margin-bottom:0;">
-    <div style="white-space:nowrap;display:inline-block;animation:marquee-scroll 28s linear infinite;font-size:0.7rem;letter-spacing:0.08em;font-family:'JetBrains Mono',monospace;">
+<div class="marquee-wrap mb-0" style="padding:6px 0;">
+    <div class="marquee-inner">
         &nbsp;&nbsp;THESIS_GEN v1.0 &nbsp;// СИСТЕМА ОНЛАЙН &nbsp;// 3 AI АГЕНТИ АКТИВНІ &nbsp;// GEMINI + GROQ + OPENROUTER &nbsp;// ГЕНЕРАТОР ТЕМ КВАЛІФІКАЦІЙНИХ РОБІТ &nbsp;// MULTI-PROVIDER FALLBACK &nbsp;// THESIS_GEN v1.0 &nbsp;// СИСТЕМА ОНЛАЙН &nbsp;// 3 AI АГЕНТИ АКТИВНІ &nbsp;// GEMINI + GROQ + OPENROUTER &nbsp;//
     </div>
 </div>
 
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border:2px solid #000;border-bottom:none;margin-top:1.5rem;">
-    <div style="border-right:1px solid #000;padding:5px 12px;font-size:0.65rem;background:#000;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">SYS.REF</div>
-    <div style="border-right:1px solid #000;padding:5px 12px;font-size:0.65rem;background:#000;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">МОДУЛЬ</div>
-    <div style="border-right:1px solid #000;padding:5px 12px;font-size:0.65rem;background:#000;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">СТАТУС</div>
-    <div style="padding:5px 12px;font-size:0.65rem;background:#000;color:#fff;font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;">ДІЯ</div>
+<div class="home-table-wrap">
+    <div class="home-grid-header">
+        <div class="home-th th-ref">SYS.REF</div>
+        <div class="home-th th-mod">МОДУЛЬ СИСТЕМИ</div>
+        <div class="home-th th-status">СТАТУС</div>
+        <div class="home-th th-action">ДІЯ</div>
+    </div>
+
+    <a href="{% if user.is_authenticated %}{% url 'topics:generate' %}{% else %}{% url 'topics:trial' %}{% endif %}" class="home-row">
+        <div class="home-cell cell-ref"><strong>MOD.01</strong></div>
+        <div class="home-cell cell-title">
+            <div class="cell-mobile-meta">
+                <span class="badge-brutal badge-brutal-black">MOD.01</span>
+                <span>■ ACTIVE</span>
+            </div>
+            <div class="cell-title-text">ГЕНЕРАЦІЯ ТЕМ</div>
+        </div>
+        <div class="home-cell cell-status"><span>■ ACTIVE</span></div>
+        <div class="home-cell cell-action"><strong>ЗАПУСТИТИ →</strong></div>
+    </a>
+
+    <a href="{% url 'topics:quiz' %}" class="home-row">
+        <div class="home-cell cell-ref"><strong>MOD.02</strong></div>
+        <div class="home-cell cell-title">
+            <div class="cell-mobile-meta">
+                <span class="badge-brutal badge-brutal-black">MOD.02</span>
+                <span>■ ACTIVE</span>
+            </div>
+            <div class="cell-title-text">ТЕСТ / ПРОФАЙЛЕР</div>
+        </div>
+        <div class="home-cell cell-status"><span>■ ACTIVE</span></div>
+        <div class="home-cell cell-action"><strong>ВІДКРИТИ →</strong></div>
+    </a>
+
+    <a href="{% url 'topics:topic_audit' %}" class="home-row">
+        <div class="home-cell cell-ref"><strong>MOD.03</strong></div>
+        <div class="home-cell cell-title">
+            <div class="cell-mobile-meta">
+                <span class="badge-brutal badge-brutal-black">MOD.03</span>
+                <span>■ ACTIVE</span>
+            </div>
+            <div class="cell-title-text">АУДИТ ТЕМИ</div>
+        </div>
+        <div class="home-cell cell-status"><span>■ ACTIVE</span></div>
+        <div class="home-cell cell-action"><strong>ПЕРЕВІРИТИ →</strong></div>
+    </a>
+
+    <a href="{% url 'topics:history' %}" class="home-row">
+        <div class="home-cell cell-ref"><strong>MOD.04</strong></div>
+        <div class="home-cell cell-title">
+            <div class="cell-mobile-meta">
+                <span class="badge-brutal badge-brutal-black">MOD.04</span>
+                <span>■ ACTIVE</span>
+            </div>
+            <div class="cell-title-text">АРХІВ СЕСІЙ</div>
+        </div>
+        <div class="home-cell cell-status"><span>■ ACTIVE</span></div>
+        <div class="home-cell cell-action"><strong>АРХІВ →</strong></div>
+    </a>
 </div>
 
-<div style="border:2px solid #000;border-top:none;margin-bottom:2rem;">
-
-    <a href="{% if user.is_authenticated %}{% url 'topics:generate' %}{% else %}{% url 'topics:trial' %}{% endif %}" class="home-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid #000;text-decoration:none;color:#000;">
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">MOD.01</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.9rem;font-weight:700;">ГЕНЕРАЦІЯ ТЕМ</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;"><span style="font-size:0.55rem;">■</span> ACTIVE</div>
-        <div class="home-cell" style="padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;">ЗАПУСТИТИ →</div>
-    </a>
-
-    <a href="{% url 'topics:quiz' %}" class="home-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid #000;text-decoration:none;color:#000;">
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">MOD.02</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.9rem;font-weight:700;">ТЕСТ / ПРОФАЙЛЕР</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;"><span style="font-size:0.55rem;">■</span> ACTIVE</div>
-        <div class="home-cell" style="padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;">ВІДКРИТИ →</div>
-    </a>
-
-    <a href="{% url 'topics:topic_audit' %}" class="home-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;border-bottom:1px solid #000;text-decoration:none;color:#000;">
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">MOD.03</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.9rem;font-weight:700;">АУДИТ ТЕМИ</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;"><span style="font-size:0.55rem;">■</span> ACTIVE</div>
-        <div class="home-cell" style="padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;">ПЕРЕВІРИТИ →</div>
-    </a>
-
-    <a href="{% url 'topics:history' %}" class="home-row" style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;text-decoration:none;color:#000;">
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;">MOD.04</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.9rem;font-weight:700;">АРХІВ СЕСІЙ</div>
-        <div class="home-cell" style="border-right:1px solid #000;padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;"><span style="font-size:0.55rem;">■</span> ACTIVE</div>
-        <div class="home-cell" style="padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:0.75rem;font-weight:700;">АРХІВ →</div>
-    </a>
-
-</div>
-
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:0;border:2px solid #000;margin-bottom:2rem;">
-
-    <div style="border-right:1px solid #000;">
-        <div style="background:#000;color:#fff;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;font-weight:700;">SYS.01 // ЩО ЦЕ ТАКЕ?</div>
-        <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.75;border-bottom:1px solid #000;">
+<div class="home-info-grid">
+    <div class="home-info-left">
+        <div style="background:var(--accent-bg);color:var(--accent-text);padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;font-weight:700;">SYS.01 // ЩО ЦЕ ТАКЕ?</div>
+        <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:1.75;border-bottom:1px solid var(--border-color);">
             <div style="font-weight:700;font-size:0.95rem;margin-bottom:0.75rem;">THESIS_GEN — платформа для генерації тем дипломних робіт за допомогою ШІ-дебатів.</div>
             <div style="margin-bottom:0.5rem;">&gt; Три автономні агенти — GENERATOR, CRITIC, JUDGE — ведуть структурований дебат.</div>
             <div style="margin-bottom:0.5rem;">&gt; Кожне коло: генерація гіпотез → критика → оцінка від 1 до 10.</div>
@@ -78,58 +99,51 @@
         </div>
         <div style="padding:1rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.72rem;line-height:1.6;">
             <div style="font-weight:700;margin-bottom:0.4rem;">АЛГОРИТМ РОБОТИ:</div>
-            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:#000;color:#fff;padding:1px 6px;font-size:0.65rem;flex-shrink:0;">01</span><span>Заповни профіль (спеціальність, рівень, інтереси)</span></div>
-            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:#000;color:#fff;padding:1px 6px;font-size:0.65rem;flex-shrink:0;">02</span><span>Запусти коло дебату — агенти пропонують і критикують теми</span></div>
-            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:#000;color:#fff;padding:1px 6px;font-size:0.65rem;flex-shrink:0;">03</span><span>Дай власний фідбек або запусти наступне коло</span></div>
-            <div style="display:flex;align-items:flex-start;gap:0.5rem;"><span style="background:#000;color:#fff;padding:1px 6px;font-size:0.65rem;flex-shrink:0;">04</span><span>Отримай фінальний рейтинг і зроби аудит вибраної теми</span></div>
+            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:var(--accent-bg);color:var(--accent-text);padding:1px 6px;font-size:0.65rem;flex-shrink:0;">01</span><span>Заповни профіль (спеціальність, рівень, інтереси)</span></div>
+            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:var(--accent-bg);color:var(--accent-text);padding:1px 6px;font-size:0.65rem;flex-shrink:0;">02</span><span>Запусти коло дебату — агенти пропонують і критикують теми</span></div>
+            <div style="display:flex;align-items:flex-start;gap:0.5rem;margin-bottom:0.3rem;"><span style="background:var(--accent-bg);color:var(--accent-text);padding:1px 6px;font-size:0.65rem;flex-shrink:0;">03</span><span>Дай власний фідбек або запусти наступне коло</span></div>
+            <div style="display:flex;align-items:flex-start;gap:0.5rem;"><span style="background:var(--accent-bg);color:var(--accent-text);padding:1px 6px;font-size:0.65rem;flex-shrink:0;">04</span><span>Отримай фінальний рейтинг і зроби аудит вибраної теми</span></div>
         </div>
     </div>
 
-    <div>
-        <div style="background:#000;color:#fff;padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;font-weight:700;">SYS.02 // AI_ENGINES + СТАТУС</div>
-        <div style="padding:1.25rem 1.5rem;border-bottom:1px solid #000;">
+    <div class="home-info-right">
+        <div style="background:var(--accent-bg);color:var(--accent-text);padding:6px 14px;font-family:'JetBrains Mono',monospace;font-size:0.65rem;letter-spacing:0.1em;font-weight:700;">SYS.02 // AI_ENGINES + СТАТУС</div>
+        <div style="padding:1.25rem 1.5rem;border-bottom:1px solid var(--border-color);">
             <div style="display:grid;grid-template-columns:auto 1fr auto;gap:0.4rem 1rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:0.78rem;">
                 <span style="font-size:0.5rem;font-weight:900;">■</span>
                 <span style="font-weight:700;">GENERATOR_AI</span>
                 <span style="font-size:0.7rem;text-align:right;font-weight:700;">{{ ai_models.gemini|default:"gemini-2.5-flash" }}</span>
-                <span style="border-bottom:1px solid #000;grid-column:1/-1;"></span>
+                <span style="border-bottom:1px solid var(--border-color);grid-column:1/-1;"></span>
                 <span style="font-size:0.5rem;font-weight:900;">■</span>
                 <span style="font-weight:700;">CRITIC_AI</span>
                 <span style="font-size:0.7rem;text-align:right;font-weight:700;">{{ ai_models.groq|default:"llama-3.3-70b-versatile" }}</span>
-                <span style="border-bottom:1px solid #000;grid-column:1/-1;"></span>
+                <span style="border-bottom:1px solid var(--border-color);grid-column:1/-1;"></span>
                 <span style="font-size:0.5rem;font-weight:900;">■</span>
                 <span style="font-weight:700;">JUDGE_AI</span>
                 <span style="font-size:0.7rem;text-align:right;font-weight:700;">{{ ai_models.openrouter|default:"llama-3.3-70b-instruct:free" }}</span>
             </div>
         </div>
         <div style="padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;font-size:0.78rem;line-height:2;">
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:4px;"><span>SYSTEM_STATUS</span><span style="font-weight:700;">ONLINE</span></div>
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:4px;"><span>AGENTS_LOADED</span><span style="font-weight:700;">3 / 3</span></div>
-            <div style="display:flex;justify-content:space-between;border-bottom:1px solid #000;padding-bottom:4px;margin-bottom:4px;"><span>FALLBACK_CHAIN</span><span style="font-weight:700;">ACTIVE</span></div>
-            <div style="display:flex;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:4px;margin-bottom:4px;"><span>SYSTEM_STATUS</span><span style="font-weight:700;">ONLINE</span></div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:4px;margin-bottom:4px;"><span>AGENTS_LOADED</span><span style="font-weight:700;">3 / 3</span></div>
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--border-color);padding-bottom:4px;margin-bottom:4px;"><span>FALLBACK_CHAIN</span><span style="font-weight:700;">ACTIVE</span></div>
+            <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px;">
                 <span>SESSION</span>
-                <span style="font-weight:700;">{% if user.is_authenticated %}{% if user.is_staff %}{{ user.username }} [ADMIN]{% else %}{{ user.username }}{% endif %}{% else %}GUEST{% endif %}</span>
+                <span style="font-weight:700;word-break:break-all;">{% if user.is_authenticated %}{% if user.is_staff %}{{ user.username }} [ADMIN]{% else %}{{ user.username }}{% endif %}{% else %}GUEST{% endif %}</span>
             </div>
         </div>
     </div>
-
 </div>
 
-<a href="{% url 'topics:api_keys' %}" style="display:block;text-decoration:none;color:#fff;background:#000;border:2px solid #000;padding:1.25rem 1.5rem;font-family:'JetBrains Mono',monospace;margin-bottom:2rem;transition:background 0.12s,color 0.12s;" onmouseover="this.style.background='#fff';this.style.color='#000'" onmouseout="this.style.background='#000';this.style.color='#fff'">
-    <div style="font-size:0.65rem;letter-spacing:0.1em;margin-bottom:6px;opacity:0.6;">CFG.01 // BYOK_SYSTEM</div>
+<a href="{% url 'topics:api_keys' %}" class="home-byok-box">
+    <div style="font-size:0.65rem;letter-spacing:0.1em;margin-bottom:6px;opacity:0.75;">CFG.01 // BYOK_SYSTEM</div>
     <div style="font-size:1rem;font-weight:700;margin-bottom:4px;">[ BYOK ] — ПІДКЛЮЧИ ВЛАСНИЙ API-КЛЮЧ → НЕОБМЕЖЕНИЙ ДОСТУП</div>
-    <div style="font-size:0.75rem;opacity:0.75;">Gemini / Groq / OpenRouter — додай свій ключ і забудь про ліміти.</div>
+    <div style="font-size:0.75rem;opacity:0.85;">Gemini / Groq / OpenRouter — додай свій ключ і забудь про ліміти.</div>
 </a>
 
 {% endblock %}
 
 {% block scripts %}
-<style>
-@keyframes cur-blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-@keyframes marquee-scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-.home-row:hover .home-cell { background:#000 !important;color:#fff !important; }
-.home-row:hover .home-cell span { color:#fff !important; }
-</style>
 <script>
 (function () {
     var BOOT_LINES = [
